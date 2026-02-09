@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "strapi": {
+      "command": "node",
+      "args": ["mcp-proxy.js"],
+      "env": {
+        "NODE_ENV": "development"
+      }
+    }
+  }
+}
