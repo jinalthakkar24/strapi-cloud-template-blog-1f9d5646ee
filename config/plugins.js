@@ -1,4 +1,4 @@
-module.exports = () => ({
+module.exports = ({env}) => ({
   // MCP Plugin Configuration
   mcp: {
     enabled: true,
@@ -10,8 +10,8 @@ module.exports = () => ({
         ttlMs: 600000, // Session timeout: 10 minutes
         updateAgeOnGet: true // Reset TTL on session access
       },
-      // IP Allowlist - restrict access to localhost by default
-      allowedIPs: ['127.0.0.1', '::1']
+      // IP Allowlist - allow from environment variable or default to localhost
+      allowedIPs: env('MCP_ALLOWED_IPS', '127.0.0.1,::1').split(','),
     }
   }
 });
